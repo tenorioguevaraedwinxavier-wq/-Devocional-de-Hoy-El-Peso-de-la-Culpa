@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 Ministerio Policías de Jesucristo Rey</title>
+    <style>
+        :root {
+            --bg-primary: #0f0f1a;
+            --bg-secondary: #1a1a2e;
+            --bg-card: rgba(26, 26, 46, 0.7);
+            --text-primary: #e0e0ff;
+            --text-secondary: #b0b0cc;
+            --neon-color: #ff6b9d;
+            --neon-secondary: #c44569;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --gradient-1: linear-gradient(135deg, var(--neon-color), #f093fb);
+            --gradient-2: linear-gradient(135deg, #a18cd1, #fbc2eb);
+            --font-main: 'Georgia', serif;
+            --font-title: 'Arial Black', sans-serif;
+        }
+
+        .light-mode {
+            --bg-primary: #faf8ff;
+            --bg-secondary: #f0edf5;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --text-primary: #2d1b4e;
+            --text-secondary: #5c4a7a;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(0, 0, 0, 0.1);
+            --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --neon-color: #e84393;
+            --neon-secondary: #d63384;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-primary);
+            background-image: 
+                radial-gradient(circle at 20% 20%, var(--neon-color) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, var(--neon-secondary) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 70%);
+            color: var(--text-primary);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Navegación Superior */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 1.8em;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 10px var(--neon-color));
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .color-dot {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 0 15px currentColor;
+        }
+
+        .color-dot:hover {
+            transform: scale(1.3) rotate(15deg);
+            border-color: white;
+            box-shadow: 0 0 25px currentColor;
+        }
+
+        .color-dot.active {
+            border-color: white;
+            box-shadow: 0 0 30px currentColor, 0 0 60px currentColor;
+            animation: dotPulse 1.5s infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% { box-shadow: 0 0 20px currentColor; }
+            50% { box-shadow: 0 0 40px currentColor, 0 0 60px currentColor; }
+        }
+
+        .btn-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-glass:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .custom-color-picker {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--glass-border);
+            cursor: pointer;
+            padding: 0;
+            overflow: hidden;
+            background: var(--glass-bg);
+        }
+
+        /* Contenedor Principal */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--gradient-1);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px var(--neon-color);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 3.5em;
+            margin: 20px 0;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        /* Grid de Tarjetas */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card h3 {
+            font-family: var(--font-title);
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: var(--neon-color);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* Buscador */
+        .search-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .search-wrapper {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 2px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--neon-color);
+            box-shadow: 0 0 20px var(--neon-color);
+        }
+
+        .search-btn {
+            background: var(--gradient-1);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px var(--neon-color);
+            white-space: nowrap;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--neon-color);
+        }
+
+        /* Contenido Devocional */
+        .devotional-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 50px;
+            margin-bottom: 30px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .devotional-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--neon-color) 0%, transparent 70%);
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: var(--gradient-1);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .devotional-title {
+            font-family: var(--font-title);
+            font-size: 2.5em;
+            margin: 20px 0;
+            color: var(--text-primary);
+        }
+
+        .devotional-subtitle {
+            font-size: 1.3em;
+            color: var(--neon-color);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .verse-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-left: 4px solid var(--neon-color);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            font-style: italic;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        .verse-box strong {
+            color: var(--neon-color);
+            display: block;
+            margin-top: 10px;
+        }
+
+        .list-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: var(--glass-bg);
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .highlight-box {
+            background: var(--gradient-2);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .prayer-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--neon-color);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 0 30px var(--neon-color);
+        }
+
+        .signature-area {
+            text-align: right;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 2px solid var(--glass-border);
+        }
+
+        .signature-area p {
+            margin: 5px 0;
+            color: var(--neon-color);
+            font-weight: bold;
+        }
+
+        /* Sección IA Mejorada */
+        .ai-hero-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--neon-color);
+            border-radius: 30px;
+            padding: 50px;
+            margin-top: 50px;
+            box-shadow: 0 0 50px var(--neon-color), var(--card-shadow);
+            animation: aiGlow 3s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes aiGlow {
+            0%, 100% { box-shadow: 0 0 30px var(--neon-color), var(--card-shadow); }
+            50% { box-shadow: 0 0 60px var(--neon-color), 0 0 100px var(--neon-secondary), var(--card-shadow); }
+        }
+
+        .ai-header-group {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .ai-robot {
+            font-size: 5em;
+            animation: robotBounce 2s infinite;
+            display: block;
+        }
+
+        @keyframes robotBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .ai-title {
+            font-family: var(--font-title);
+            font-size: 2.5em;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 20px 0;
+        }
+
+        .ai-input-area {
+            display: flex;
+            gap: 15px;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .ai-input {
+            flex: 1;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: 2px solid var(--neon-color);
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+        }
+
+        .ai-input:focus {
+            outline: none;
+            box-shadow: 0 0 30px var(--neon-color);
+        }
+
+        .ai-btn {
+            background: var(--gradient-1);
+            border: none;
+            color: white;
+            padding: 18px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 25px var(--neon-color);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ai-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 35px var(--neon-color);
+        }
+
+        .ai-btn:active {
+            transform: scale(0.95);
+        }
+
+        .ai-response-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 200px;
+            max-height: 500px;
+            overflow-y: auto;
+            line-height: 2;
+        }
+
+        .verse-result {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--glass-border);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .verse-citation {
+            font-size: 1.3em;
+            font-weight: bold;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .verse-text {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: var(--text-primary);
+        }
+
+        .search-highlight {
+            background: rgba(255,255,0,0.3);
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-1);
+            border-radius: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+            
+            .devotional-section {
+                padding: 20px;
+            }
+            
+            .ai-input-area {
+                flex-direction: column;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-wrapper {
+                flex-direction: column;
+            }
+        }
+
+        /* Animación de carga */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--glass-border);
+            border-radius: 50%;
+            border-top-color: var(--neon-color);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación Superior -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span>📖</span>Ministerio Internacional Policia de Jesucristo 
+            </div>
+            <div class="nav-controls">
+                <button class="color-dot active" style="background: #ff6b9d;" onclick="changeThemeColor('#ff6b9d')" data-color="#ff6b9d"></button>
+                <button class="color-dot" style="background: #00d2ff;" onclick="changeThemeColor('#00d2ff')" data-color="#00d2ff"></button>
+                <button class="color-dot" style="background: #a8e063;" onclick="changeThemeColor('#a8e063')" data-color="#a8e063"></button>
+                <button class="color-dot" style="background: #ffa500;" onclick="changeThemeColor('#ffa500')" data-color="#ffa500"></button>
+                <button class="color-dot" style="background: #c471f5;" onclick="changeThemeColor('#c471f5')" data-color="#c471f5"></button>
+                <input type="color" class="custom-color-picker" onchange="changeThemeColor(this.value)" value="#ff6b9d">
+                <button class="btn-glass" onclick="toggleTheme()">
+                    <span>🌓</span> Tema
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="main-container">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-badge">✨ Devocional de Hoy</div>
+            <h1>El Peso de la Culpa</h1>
+            <p style="font-size: 1.3em; color: var(--text-secondary);">El efecto dominó del pecado oculto</p>
+        </section>
+
+        <!-- Buscador -->
+        <div class="search-card">
+            <div class="search-wrapper">
+                <span style="font-size: 1.5em;">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Busca en el contenido devocional...">
+                <button class="search-btn" onclick="searchContent()">Buscar</button>
+            </div>
+        </div>
+
+        <!-- Grid de Tarjetas -->
+        <div class="cards-grid">
+            <div class="card">
+                <span class="card-icon">🕊️</span>
+                <h3>Paz Interior</h3>
+                <p>Cómo el pecado oculto carcome la paz mental y la comunión espiritual.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">💪</span>
+                <h3>Salud Integral</h3>
+                <p>La relación entre el alma y el cuerpo cuando hay culpa no confesada.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🙏</span>
+                <h3>Restauración</h3>
+                <p>Cristo llevó el peso que nosotros no podíamos cargar en la cruz.</p>
+            </div>
+        </div>
+
+        <!-- Contenido Devocional -->
+        <section class="devotional-section" id="devotionalContent">
+            <span class="section-badge">📖 Estudio Bíblico</span>
+            <h2 class="devotional-title">El Peso de la Culpa</h2>
+            <p class="devotional-subtitle">Subtema: El efecto dominó del pecado oculto</p>
+            
+            <p>Cómo el pecado oculto carcome la paz mental, la salud física y la comunión espiritual.</p>
+
+            <div class="verse-box">
+                <p>"Mientras callé, se envejecieron mis huesos en mi gemir todo el día... porque de día y de noche se agravó sobre mí tu mano."</p>
+                <strong>— Salmo 32:3-4</strong>
+            </div>
+
+            <p>El pecado nunca permanece encerrado en el corazón. Aunque pueda ocultarse de los ojos de los hombres, jamás queda oculto delante de Dios (Hebreos 4:13). Lo que comienza como una decisión privada termina produciendo consecuencias públicas. La culpa no confesada pesa sobre la conciencia, roba el gozo, perturba la mente y debilita la comunión con Dios.</p>
+
+            <p>David experimentó esta realidad después de su pecado con Betsabé. Antes de arrepentirse, describió un profundo desgaste emocional, espiritual e incluso físico. Su silencio no eliminó el pecado; solamente prolongó el sufrimiento.</p>
+
+            <h3 style="margin-top: 30px; color: var(--neon-color);">📚 Contexto bíblico</h3>
+            <p>El Salmo 32 fue escrito después del arrepentimiento de David. Es un salmo de enseñanza que muestra dos caminos: el dolor del pecado oculto y el gozo del perdón divino. David no está describiendo simplemente sentimientos de culpa, sino la disciplina amorosa de Dios que busca conducir al pecador al arrepentimiento.</p>
+
+            <h3 style="margin-top: 30px; color: var(--neon-color);">🌿 ¿Qué produce el pecado oculto?</h3>
+            
+            <div class="list-item">
+                <h4>1. Roba la paz de la conciencia</h4>
+                <p>Isaías 57:20-21: "Los impíos son como el mar en tempestad... No hay paz para los impíos, dijo mi Dios."</p>
+                <p>La culpa mantiene la mente inquieta. Aunque externamente todo parezca normal, el corazón vive bajo una constante ansiedad porque sabe que ha quebrantado la voluntad de Dios.</p>
+            </div>
+
+            <div class="list-item">
+                <h4>2. Debilita el cuerpo</h4>
+                <p>Salmo 32:3: "Se envejecieron mis huesos."</p>
+                <p>La Biblia reconoce la estrecha relación entre el alma y el cuerpo. La culpa prolongada puede afectar el descanso, el ánimo, el apetito y la salud emocional.</p>
+            </div>
+
+            <div class="list-item">
+                <h4>3. Rompe la comunión con Dios</h4>
+                <p>Isaías 59:2: "Vuestras iniquidades han hecho división entre vosotros y vuestro Dios."</p>
+                <p>El creyente sigue siendo hijo de Dios, pero disfruta menos de Su comunión cuando vive alimentando el pecado.</p>
+            </div>
+
+            <h3 style="margin-top: 30px; color: var(--neon-color);">⚠️ El efecto dominó del pecado</h3>
+            <p>El pecado jamás afecta solamente a quien lo comete. Una mentira destruye la confianza. Una infidelidad rompe una familia. Una palabra hiriente hiere generaciones.</p>
+            <p>David creyó que su pecado era privado, pero terminó afectando a Betsabé, Urías, su hijo, su familia y toda la nación (2 Samuel 11–12).</p>
+            
+            <div class="verse-box">
+                <p>"Todo lo que el hombre sembrare, eso también segará."</p>
+                <strong>— Gálatas 6:7</strong>
+            </div>
+
+            <div class="highlight-box">
+                <h3>✝️ Cristo llevó el peso que nosotros no podíamos cargar</h3>
+                <p>La buena noticia del evangelio es que Jesús cargó sobre la cruz la culpa de todos los que se arrepienten y creen en Él.</p>
+                <p style="margin-top: 15px;">Isaías 53:5-6: "El castigo de nuestra paz fue sobre Él."</p>
+                <p style="margin-top: 15px;">1 Juan 1:9: "Si confesamos nuestros pecados, Él es fiel y justo para perdonar nuestros pecados y limpiarnos de toda maldad."</p>
+            </div>
+
+            <div class="prayer-box">
+                <h3>❤️ Reflexión</h3>
+                <p>La culpa es una alarma que Dios permite para conducirnos al arrepentimiento, no para destruirnos. Mientras el pecado permanezca oculto, continuará pesando sobre el corazón. Pero cuando es confesado delante de Cristo, el peso es reemplazado por la paz del perdón.</p>
+                <p style="margin-top: 15px;"><strong>Hoy es un buen día para preguntarnos:</strong><br>
+                ¿Estoy ocultando algo que Dios ya me está llamando a confesar?<br>
+                La libertad comienza cuando dejamos de justificar nuestro pecado y corremos a los brazos del Salvador.</p>
+            </div>
+
+            <div class="prayer-box">
+                <h3>🙏 Oración</h3>
+                <p>Señor Jesús, examina mi corazón. Muéstrame aquello que he intentado esconder. No permitas que la culpa endurezca mi alma. Dame un espíritu arrepentido y humilde, y gracias porque en la cruz llevaste el peso de mis pecados para darme paz, perdón y una nueva vida. Amén.</p>
+            </div>
+
+            <div class="signature-area">
+                <p>Atte.</p>
+                <p>✍🏿👨🏿‍✈️ Pastor Romel Tenorio M.</p>
+                <p>🫶🏿 Lider del Ministerio Cristiano Internacional</p>
+                <p>Policías 🚔 de Jesucristo Rey 🫂 👑</p>
+            </div>
+        </section>
+
+        <!-- ASISTENTE IA - SECCIÓN PRINCIPAL AL FINAL -->
+        <section class="ai-hero-section" id="aiAssistant">
+            <div class="ai-header-group">
+                <span class="ai-robot">🤖</span>
+                <h2 class="ai-title">Asistente Bíblico Inteligente</h2>
+                <p style="color: var(--text-secondary); font-size: 1.1em; margin-top: 10px;">
+                    ✨ Pregunta por cualquier versículo y recibe la Palabra al instante
+                </p>
+            </div>
+
+            <div class="ai-input-area">
+                <input 
+                    type="text" 
+                    class="ai-input" 
+                    id="aiInput" 
+                    placeholder="Ejemplos: Juan 3:16, Salmo 23, Proverbios 3:5-6, Romanos 8:28..."
+                >
+                <button class="ai-btn" onclick="askAI()">
+                    <span>📖</span> Consultar Versículo
+                </button>
+            </div>
+
+            <div class="ai-response-box" id="aiResponse">
+                <div style="text-align: center; color: var(--text-secondary); padding: 40px;">
+                    <p style="font-size: 3em; margin-bottom: 20px;">📚</p>
+                    <p style="font-size: 1.2em;">La Biblia dice: "Lámpara es a mis pies tu palabra, y lumbrera a mi camino"</p>
+                    <p style="margin-top: 10px; color: var(--neon-color);">— Salmo 119:105</p>
+                    <p style="margin-top: 20px;">¡Consulta cualquier versículo aquí arriba!</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px; color: var(--text-secondary); font-size: 0.9em;">
+                <p>💡 Sugerencias: Juan 3:16 | Salmo 23 | Jeremías 29:11 | Filipenses 4:13 | Mateo 11:28</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Base de datos de versículos mejorada
+        const bibleVersesDB = {
+            'juan 3:16': 'Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.',
+            'salmo 23': 'Jehová es mi pastor; nada me faltará. En lugares de delicados pastos me hará descansar; junto a aguas de reposo me pastoreará. Confortará mi alma; me guiará por sendas de justicia por amor de su nombre. Aunque ande en valle de sombra de muerte, no temeré mal alguno, porque tú estarás conmigo; tu vara y tu cayado me infundirán aliento.',
+            'salmo 23:1': 'Jehová es mi pastor; nada me faltará.',
+            'proverbios 3:5-6': 'Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia. Reconócelo en todos tus caminos, y él enderezará tus veredas.',
+            'jeremías 29:11': 'Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.',
+            'romanos 8:28': 'Y sabemos que a los que aman a Dios, todas las cosas les ayudan a bien, esto es, a los que conforme a su propósito son llamados.',
+            'filipenses 4:13': 'Todo lo puedo en Cristo que me fortalece.',
+            'isaías 41:10': 'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.',
+            'mateo 11:28': 'Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.',
+            'salmos 32:3-4': 'Mientras callé, se envejecieron mis huesos en mi gemir todo el día. Porque de día y de noche se agravó sobre mí tu mano; se volvió mi verdor en sequedades de verano.',
+            'hebreos 4:13': 'Y no hay cosa creada que no sea manifiesta en su presencia; antes bien todas las cosas están desnudas y abiertas a los ojos de aquel a quien tenemos que dar cuenta.',
+            'isaías 57:20-21': 'Pero los impíos son como el mar en tempestad, que no puede estarse quieto, y sus aguas arrojan cieno y lodo. No hay paz, dijo mi Dios, para los impíos.',
+            'isaías 59:2': 'pero vuestras iniquidades han hecho división entre vosotros y vuestro Dios, y vuestros pecados han hecho ocultar de vosotros su rostro para no oír.',
+            'gálatas 6:7': 'No os engañéis; Dios no puede ser burlado: pues todo lo que el hombre sembrare, eso también segará.',
+            'isaías 53:5-6': 'Mas él herido fue por nuestras rebeliones, molido por nuestros pecados; el castigo de nuestra paz fue sobre él, y por su llaga fuimos nosotros curados. Todos nosotros nos descarriamos como ovejas, cada cual se apartó por su camino; mas Jehová cargó en él el pecado de todos nosotros.',
+            '1 juan 1:9': 'Si confesamos nuestros pecados, él es fiel y justo para perdonar nuestros pecados, y limpiarnos de toda maldad.',
+            'josué 1:9': 'Mira que te mando que te esfuerces y seas valiente; no temas ni desmayes, porque Jehová tu Dios estará contigo en dondequiera que vayas.',
+            'deuteronomio 31:8': 'Y Jehová va delante de ti; él estará contigo, no te dejará, ni te desamparará; no temas ni te intimides.',
+            'salmos 46:1': 'Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.',
+            '2 corintios 12:9': 'Y me ha dicho: Bástate mi gracia; porque mi poder se perfecciona en la debilidad. Por tanto, de buena gana me gloriaré más bien en mis debilidades, para que repose sobre mí el poder de Cristo.',
+            'salmos 119:105': 'Lámpara es a mis pies tu palabra, y lumbrera a mi camino.'
+        };
+
+        // Cambiar tema claro/oscuro
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const themeBtn = document.querySelector('.btn-glass');
+            if (document.body.classList.contains('light-mode')) {
+                themeBtn.innerHTML = '<span>🌙</span> Oscuro';
+            } else {
+                themeBtn.innerHTML = '<span>🌓</span> Tema';
+            }
+        }
+
+        // Cambiar color del tema
+        function changeThemeColor(color) {
+            document.documentElement.style.setProperty('--neon-color', color);
+            
+            // Actualizar dots activos
+            document.querySelectorAll('.color-dot').forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.getAttribute('data-color') === color) {
+                    dot.classList.add('active');
+                }
+            });
+            
+            // Actualizar input de color
+            document.querySelector('.custom-color-picker').value = color;
+        }
+
+        // Búsqueda en contenido
+        function searchContent() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!searchTerm) {
+                alert('Por favor ingresa un término de búsqueda');
+                return;
+            }
+
+            const content = document.getElementById('devotionalContent');
+            
+            // Limpiar highlights anteriores
+            content.innerHTML = content.innerHTML.replace(/<mark class="search-highlight">/g, '').replace(/<\/mark>/g, '');
+            
+            if (content.innerText.toLowerCase().includes(searchTerm)) {
+                const regex = new RegExp(`(${searchTerm})`, 'gi');
+                content.innerHTML = content.innerHTML.replace(regex, '<mark class="search-highlight">$1</mark>');
+                
+                const firstMark = content.querySelector('.search-highlight');
+                if (firstMark) {
+                    firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            } else {
+                alert('No se encontraron coincidencias para: ' + searchTerm);
+            }
+        }
+
+        // Asistente IA para versículos
+        function askAI() {
+            const question = document.getElementById('aiInput').value.toLowerCase().trim();
+            const responseDiv = document.getElementById('aiResponse');
+            
+            if (!question) {
+                responseDiv.innerHTML = `
+                    <div style="text-align: center; color: #ff6b6b; padding: 20px;">
+                        <p style="font-size: 2em;">⚠️</p>
+                        <p>Por favor, escribe un versículo para buscar</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Mostrar animación de carga
+            responseDiv.innerHTML = `
+                <div style="text-align: center; padding: 30px;">
+                    <div class="loading"></div>
+                    <p style="margin-top: 15px; color: var(--text-secondary);">Buscando en las Escrituras...</p>
+                </div>
+            `;
+
+            // Simular tiempo de búsqueda
+            setTimeout(() => {
+                let results = [];
+                
+                // Buscar coincidencias exactas
+                for (const [key, verse] of Object.entries(bibleVersesDB)) {
+                    if (question.includes(key) || key.includes(question)) {
+                        results.push({ citation: key, text: verse });
+                    }
+                }
+                
+                // Si no hay coincidencias exactas, buscar por palabras clave
+                if (results.length === 0) {
+                    const keywords = question.split(' ').filter(w => w.length > 3);
+                    for (const [key, verse] of Object.entries(bibleVersesDB)) {
+                        for (const keyword of keywords) {
+                            if (verse.toLowerCase().includes(keyword)) {
+                                results.push({ citation: key, text: verse });
+                                break;
+                            }
+                        }
+                    }
+                }
+                
+                // Mostrar resultados
+                if (results.length > 0) {
+                    let html = '';
+                    results.forEach((result, index) => {
+                        html += `
+                            <div class="verse-result" style="animation-delay: ${index * 0.1}s">
+                                <div class="verse-citation">📖 ${result.citation.toUpperCase()}</div>
+                                <div class="verse-text">"${result.text}"</div>
+                            </div>
+                        `;
+                    });
+                    responseDiv.innerHTML = html;
+                } else {
+                    responseDiv.innerHTML = `
+                        <div style="text-align: center; padding: 30px;">
+                            <p style="font-size: 3em;">🤔</p>
+                            <p style="font-size: 1.2em; margin-top: 15px;">No encontré ese versículo específico</p>
+                            <p style="color: var(--text-secondary); margin-top: 10px;">Prueba con algunos de estos:</p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px;">
+                                <span style="background: var(--glass-bg); padding: 8px 15px; border-radius: 20px;">Juan 3:16</span>
+                                <span style="background: var(--glass-bg); padding: 8px 15px; border-radius: 20px;">Salmo 23</span>
+                                <span style="background: var(--glass-bg); padding: 8px 15px; border-radius: 20px;">Jeremías 29:11</span>
+                                <span style="background: var(--glass-bg); padding: 8px 15px; border-radius: 20px;">Filipenses 4:13</span>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Scroll al resultado
+                responseDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 800);
+        }
+
+        // Event listeners para Enter
+        document.getElementById('aiInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') askAI();
+        });
+
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') searchContent();
+        });
+
+        // Sugerencias clickeables
+        document.querySelectorAll('.ai-hero-section div:last-child span').forEach(suggestion => {
+            suggestion.style.cursor = 'pointer';
+            suggestion.addEventListener('click', function() {
+                document.getElementById('aiInput').value = this.textContent;
+                askAI();
+            });
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            changeThemeColor('#ff6b9d');
+        });
+    </script>
+</body>
+</html>
